@@ -29,6 +29,9 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read-back: the file the grader gates must hold exactly this line.
+    with open(os.path.join(out_dir, "entry.txt"), encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match LINE"
     print(LINE)
 
 
